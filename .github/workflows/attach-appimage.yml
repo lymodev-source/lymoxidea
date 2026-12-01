@@ -1,0 +1,25 @@
+name: Attach AppImage to Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  attach-appimage:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Fetch verified Linux AppImage
+        run: |
+          mkdir -p release-assets
+          curl -fL -o release-assets/lymoxidea_0.1.0_amd64.AppImage https://github.com/lymodev-source/lymox-linux-apps/releases/download/linux-latest/lymoxidea_0.1.0_amd64.AppImage
+          ls -lh release-assets
+
+      - name: Attach AppImage to v0.1.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          files: release-assets/*
